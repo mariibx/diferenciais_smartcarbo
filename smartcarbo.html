@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Carbo - Apresentação</title>
+ 
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+ 
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#020617,#4d1919,#7a0909);
+overflow:hidden;
+color:white;
+}
+ 
+.slide{
+display:none;
+height:100vh;
+padding:70px;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+animation:fade .8s;
+}
+ 
+.active{
+display:flex;
+}
+ 
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+ 
+.card{
+width:90%;
+max-width:1000px;
+padding:45px;
+border-radius:30px;
+background:rgba(255,255,255,.10);
+backdrop-filter:blur(15px);
+box-shadow:0 15px 40px rgba(0,0,0,.5);
+}
+ 
+.logo{
+font-size:70px;
+margin-bottom:20px;
+}
+ 
+h1{
+font-size:40px;
+margin-bottom:25px;
+}
+ 
+p{
+font-size:22px;
+line-height:1.6;
+}
+ 
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+margin-top:30px;
+}
+ 
+.item{
+padding:20px;
+border-radius:15px;
+background:rgba(255,255,255,.08);
+font-size:20px;
+text-align:left;
+}
+ 
+.nav{
+position:fixed;
+bottom:30px;
+left:0;
+right:0;
+display:flex;
+justify-content:center;
+gap:20px;
+}
+ 
+button{
+padding:15px 25px;
+border:none;
+border-radius:12px;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+ 
+button:hover{
+transform:scale(1.05);
+}
+ 
+.indicador{
+position:fixed;
+top:20px;
+right:20px;
+background:rgba(255,255,255,.15);
+padding:10px 15px;
+border-radius:10px;
+font-size:18px;
+}
+</style>
+ 
+</head>
+<body>
+ 
+<div class="indicador">
+<span id="num">1</span>/5
+</div>
+ 
+<!-- Slide 1 -->
+<div class="slide active">
+<div class="card">
+ 
+<div class="logo">🚀</div>
+ 
+<h1>Smart Carbo</h1>
+ 
+<p>
+O Smart Carbo é uma plataforma inteligente desenvolvida para auxiliar usuários no acompanhamento nutricional e na promoção de hábitos saudáveis. O sistema utiliza Inteligência Artificial e monitoramento em tempo real para fornecer uma experiência personalizada.
+</p>
+ 
+</div>
+</div>
+ 
+<!-- Slide 2 -->
+<div class="slide">
+<div class="card">
+ 
+<h1>📸 Reconhecimento de Alimentos por Foto</h1>
+ 
+<div class="grid">
+ 
+<div class="item">
+✓ Identificação automática de alimentos
+</div>
+ 
+<div class="item">
+✓ Estimativa de carboidratos
+</div>
+ 
+<div class="item">
+✓ Cálculo de calorias e nutrientes
+</div>
+ 
+<div class="item">
+✓ Registro automático no histórico alimentar
+</div>
+ 
+</div>
+ 
+</div>
+</div>
+ 
+<!-- Slide 3 -->
+<div class="slide">
+<div class="card">
+ 
+<h1>📊 Escore de Saúde em Tempo Real</h1>
+ 
+<div class="grid">
+ 
+<div class="item">
+✓ Pontuação de 0 a 100
+</div>
+ 
+<div class="item">
+✓ Avaliação de hábitos diários
+</div>
+ 
+<div class="item">
+✓ Análise de sono e exercícios
+</div>
+ 
+<div class="item">
+✓ Recomendações inteligentes
+</div>
+ 
+</div>
+ 
+</div>
+</div>
+ 
+<!-- Slide 4 -->
+<div class="slide">
+<div class="card">
+ 
+<h1>⌚ Integração com Smartwatch</h1>
+ 
+<div class="grid">
+ 
+<div class="item">
+✓ Monitoramento de passos
+</div>
+ 
+<div class="item">
+✓ Frequência cardíaca
+</div>
+ 
+<div class="item">
+✓ Exercícios em tempo real
+</div>
+ 
+<div class="item">
+✓ Sincronização automática
+</div>
+ 
+</div>
+ 
+</div>
+</div>
+ 
+<!-- Slide 5 -->
+<div class="slide">
+<div class="card">
+ 
+<h1>✅ Conclusão</h1>
+ 
+<p>
+O Smart Carbo combina Inteligência Artificial, automação e acompanhamento personalizado para transformar dados em decisões inteligentes, oferecendo praticidade, inovação e melhor qualidade de vida.
+</p>
+ 
+</div>
+</div>
+ 
+<div class="nav">
+<button onclick="anterior()">⬅ Anterior</button>
+<button onclick="proximo()">Próximo ➡</button>
+</div>
+ 
+<script>
+ 
+let slides=document.querySelectorAll(".slide");
+let atual=0;
+ 
+function mostrar(n){
+ 
+slides[atual].classList.remove("active");
+ 
+atual=(n+slides.length)%slides.length;
+ 
+slides[atual].classList.add("active");
+ 
+document.getElementById("num").innerText=atual+1;
+ 
+}
+ 
+function proximo(){
+mostrar(atual+1);
+}
+ 
+function anterior(){
+mostrar(atual-1);
+}
+ 
+document.addEventListener("keydown",(e)=>{
+ 
+if(e.key==="ArrowRight"){
+proximo();
+}
+ 
+if(e.key==="ArrowLeft"){
+anterior();
+}
+ 
+});
+ 
+</script>
+ 
+</body>
+</html>
